@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>בקרדי דאקירי | Sketchtail</title>
 <style>
 @font-face {
@@ -82,29 +83,20 @@ h2 { font-size: inherit; font-weight: 700; }
   block-size: calc(4 * var(--row));
   color: #646761;
 }
-.bowl, .liquid, .foot, .stem, .lime { position: absolute; }
-.bowl {
-  inset: 47px 5px auto;
-  height: 43px;
-  border: 1px solid;
-  border-radius: 7% 10% 48% 46% / 8% 10% 92% 90%;
-  overflow: hidden;
+.coupe-art {
+  display: block;
+  inline-size: 112px;
+  block-size: 149px;
+  object-fit: contain;
 }
-.liquid {
-  inset: 13px 0 0;
-  border-top: 1px solid #c5c893;
-  background: #e6e9bc;
-}
-.stem { inset: 88px auto auto 55px; height: 46px; border-left: 1px solid; }
-.foot { inset: 134px 29px auto; border-top: 1px solid; border-radius: 50%; }
-.lime {
-  inset: 28px auto auto 82px;
-  width: 22px;
-  height: 22px;
-  border: 1px solid #657951;
-  border-radius: 68% 25% 62% 30%;
-  background: #dce6ad;
-  transform: rotate(-19deg);
+.coupe-twist {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 9px;
+  inset-inline-end: -2px;
+  inline-size: 48px;
+  block-size: auto;
+  transform: rotate(-4deg);
 }
 section + section { margin-block-start: var(--row); }
 .ingredients-header { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
@@ -140,8 +132,8 @@ ol { padding-inline-start: 1.25em; }
       <p class="meta">קלאסי · פשוט · חמצמץ ומרענן</p>
     </div>
     <div class="coupe" role="img" aria-label="דאקירי בכוס קופ עם קליפת ליים">
-      <span class="lime"></span><span class="bowl"><span class="liquid"></span></span>
-      <span class="stem"></span><span class="foot"></span>
+      <img class="coupe-art" src="./assets/layers/coupe-drink-foreground-v4.png" alt="">
+      <img class="coupe-twist" src="./assets/garnishes/citrus-twist-lime-v1.png" alt="">
     </div>
   </header>
   <section aria-labelledby="ingredients-title">

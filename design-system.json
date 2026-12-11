@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "project": "Sketchtail",
+  "application": "index.html",
+  "canonical_paper": {
+    "status": "locked",
+    "skill": "skills/paper/SKILL.md",
+    "asset": "assets/paper/paper-canvas-1086x1448.png",
+    "sha256": "09e1f9b3646f21afc17d3bb97fc38c47d93e108c128472aa561802fada6f4db5"
+  },
+  "components": {
+    "glasses": {
+      "coupe": { "status": "locked", "skill": "skills/glass-coupe/SKILL.md" },
+      "flute": { "status": "locked", "skill": "skills/glass-flute/SKILL.md" },
+      "highball": { "status": "locked", "skill": "skills/glass-highball/SKILL.md" },
+      "lowball": { "status": "locked", "skill": "skills/glass-lowball/SKILL.md" },
+      "martini": { "status": "locked", "skill": "skills/glass-martini/SKILL.md" },
+      "nick_and_nora": { "status": "locked", "skill": "skills/glass-nick-and-nora/SKILL.md" }
+    },
+    "garnishes": {
+      "amarena_cherry": { "status": "locked", "skill": "skills/garnish-amarena-cherry/SKILL.md" },
+      "citrus_twist": { "status": "locked", "skill": "skills/garnish-citrus-twist/SKILL.md" },
+      "mint": { "status": "locked", "skill": "skills/garnish-mint/SKILL.md" },
+      "olive_skewer": { "status": "locked", "skill": "skills/garnish-olive-skewer/SKILL.md" }
+    },
+    "drink_fill": {
+      "status": "locked",
+      "skill": "skills/drink-fill/SKILL.md"
+    },
+    "crushed_ice": {
+      "status": "review",
+      "candidate": "generated_images/sketchtail-highball-crushed-ice-exact-glass-v9-paper.png",
+      "notes": "Tall sparse dome; must use the exact locked glass foreground."
+    }
+  }
+}
+
