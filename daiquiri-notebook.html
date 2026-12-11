@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בקרדי דאקירי | Sketchtail</title>
+<style>
+@font-face {
+  font-family: 'Sketchtail Handwriting';
+  src: url('./Sketchtail-Handwriting.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sketchtail Handwriting';
+  src: url('./Sketchtail-Handwriting-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --row: 36px;
+  --baseline: 26px;
+  --hand: 'Sketchtail Handwriting', Arial, sans-serif;
+  --ink: #383733;
+  --blue: #315f7b;
+  --paper: #fffefb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f4f1e9;
+  font: 17px/var(--row) Arial, sans-serif;
+}
+main {
+  position: relative;
+  max-inline-size: 44rem;
+  margin: clamp(.5rem, 5vw, 3.5rem) auto;
+  padding: var(--row) clamp(1rem, 5vw, 3rem);
+  padding-inline-start: clamp(2.25rem, 8vw, 5rem);
+  border: 1px solid #ddd7ca;
+  background: var(--paper) repeating-linear-gradient(
+    transparent 0 var(--baseline), #b9cfe280 var(--baseline) calc(var(--baseline) + 1px),
+    transparent calc(var(--baseline) + 1px) var(--row)
+  ) padding-box;
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: clamp(1.2rem, 4vw, 2.4rem);
+  border-inline-start: 1px solid #bd6d7890;
+  pointer-events: none;
+}
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 0 1rem;
+  margin-block-end: var(--row);
+}
+.brand, .meta, .garnish, h2 { color: var(--blue); }
+h1, h2, p, ol { margin: 0; }
+h1, h2 { font-weight: 400; }
+h1 {
+  font: 700 48px/calc(2 * var(--row)) var(--hand);
+  position: relative;
+  inset-block-start: var(--title-offset, 7px);
+}
+h2 { font-size: inherit; font-weight: 700; }
+.brand, .meta, h2, .servings, .quantity, .garnish, ol li {
+  position: relative;
+  inset-block-start: var(--body-offset, 2px);
+}
+.ingredient-name {
+  font: 400 28px/var(--row) var(--hand);
+  position: relative;
+  inset-block-start: var(--ingredient-offset, -3px);
+}
+.coupe {
+  position: relative;
+  inline-size: 112px;
+  block-size: calc(4 * var(--row));
+  color: #646761;
+}
+.bowl, .liquid, .foot, .stem, .lime { position: absolute; }
+.bowl {
+  inset: 47px 5px auto;
+  height: 43px;
+  border: 1px solid;
+  border-radius: 7% 10% 48% 46% / 8% 10% 92% 90%;
+  overflow: hidden;
+}
+.liquid {
+  inset: 13px 0 0;
+  border-top: 1px solid #c5c893;
+  background: #e6e9bc;
+}
+.stem { inset: 88px auto auto 55px; height: 46px; border-left: 1px solid; }
+.foot { inset: 134px 29px auto; border-top: 1px solid; border-radius: 50%; }
+.lime {
+  inset: 28px auto auto 82px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #657951;
+  border-radius: 68% 25% 62% 30%;
+  background: #dce6ad;
+  transform: rotate(-19deg);
+}
+section + section { margin-block-start: var(--row); }
+.ingredients-header { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
+.servings { display: flex; align-items: baseline; gap: .4em; }
+.servings button {
+  font: inherit;
+  color: var(--blue);
+  background: transparent;
+  padding: 0;
+  inline-size: 32px;
+  border: 0;
+  cursor: pointer;
+}
+.servings button:disabled { opacity: .4; cursor: default; }
+.servings button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.ingredients { list-style: none; padding: 0; margin: 0; }
+.ingredients li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; }
+.quantity { white-space: nowrap; }
+ol { padding-inline-start: 1.25em; }
+@media (max-width: 480px) {
+  header { grid-template-columns: 1fr; }
+  .coupe { justify-self: center; }
+  h1 { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="brand"><bdi>Sketchtail</bdi> · מחברת הקוקטיילים שלי</div>
+      <h1>בקרדי דאקירי</h1>
+      <p class="meta">קלאסי · פשוט · חמצמץ ומרענן</p>
+    </div>
+    <div class="coupe" role="img" aria-label="דאקירי בכוס קופ עם קליפת ליים">
+      <span class="lime"></span><span class="bowl"><span class="liquid"></span></span>
+      <span class="stem"></span><span class="foot"></span>
+    </div>
+  </header>
+  <section aria-labelledby="ingredients-title">
+    <div class="ingredients-header">
+      <h2 id="ingredients-title">מרכיבים</h2>
+      <div class="servings" role="group" aria-label="מספר כוסות">
+        <span>כוסות</span>
+        <button id="less" type="button" aria-label="הפחתת כוס" disabled>−</button>
+        <output id="servings">1</output>
+        <button id="more" type="button" aria-label="הוספת כוס">+</button>
+      </div>
+    </div>
+    <ul class="ingredients" aria-live="polite">
+      <li><span class="ingredient-name">בקרדי קארטה בלאנקה</span> <bdi class="quantity"><span data-base="60">60</span> מ״ל</bdi></li>
+      <li><span class="ingredient-name">מיץ ליים טרי</span> <bdi class="quantity"><span data-base="30">30</span> מ״ל</bdi></li>
+      <li><span class="ingredient-name">סוכר דק</span> <bdi class="quantity"><span data-base="2">2</span> כפיות</bdi></li>
+    </ul>
+    <p class="garnish">לקישוט — קליפת ליים</p>
+  </section>
+  <section aria-labelledby="method-title">
+    <h2 id="method-title">איך מכינים</h2>
+    <ol>
+      <li>מערבבים את הסוכר עם הליים, מוסיפים את הרום ומשקשקים 15 שניות.</li>
+      <li>מסננים לכוס קופ קפואה בסינון יחיד כדי לקבל שבבי קרח צפים.</li>
+    </ol>
+  </section>
+</main>
+<script>
+// Font metrics differ between the handwriting and the reading font.
+function alignTypeToRules() {
+  const sheet = document.querySelector('main');
+  const root = getComputedStyle(sheet);
+  const baseline = parseFloat(root.getPropertyValue('--baseline'));
+  const row = parseFloat(root.getPropertyValue('--row'));
+
+  for (const [selector, property, rule] of [
+    ['.meta', '--body-offset', baseline],
+    ['h1', '--title-offset', row + baseline],
+    ['.ingredient-name', '--ingredient-offset', baseline]
+  ]) {
+    const style = getComputedStyle(document.querySelector(selector));
+    const sample = document.createElement('div');
+    Object.assign(sample.style, {
+      position: 'absolute', visibility: 'hidden', fontFamily: style.fontFamily,
+      fontSize: style.fontSize, fontWeight: style.fontWeight, lineHeight: style.lineHeight
+    });
+    sample.textContent = 'מדידה';
+    const marker = document.createElement('span');
+    marker.style.display = 'inline-block';
+    sample.append(marker);
+    sheet.append(sample);
+    sheet.style.setProperty(property, `${rule - (marker.getBoundingClientRect().top - sample.getBoundingClientRect().top)}px`);
+    sample.remove();
+  }
+}
+
+document.fonts.ready.then(alignTypeToRules);
+window.matchMedia('(max-width: 480px)').addEventListener('change', alignTypeToRules);
+
+const servings = document.querySelector('#servings');
+const less = document.querySelector('#less');
+const more = document.querySelector('#more');
+const quantities = document.querySelectorAll('[data-base]');
+let glasses = 1;
+
+function changeServings(amount) {
+  glasses += amount;
+  servings.value = glasses;
+  for (const quantity of quantities) {
+    quantity.textContent = Number(quantity.dataset.base) * glasses;
+  }
+  less.disabled = glasses === 1;
+  more.disabled = glasses === 4;
+}
+
+less.addEventListener('click', () => changeServings(-1));
+more.addEventListener('click', () => changeServings(1));
+</script>
+</body>
+</html>
